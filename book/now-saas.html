@@ -44,7 +44,7 @@ a{color:#22201C}a:hover{color:#8E3B27}
 <dt style="color: #6B655B">期間</dt><dd style="margin: 0">2026年 - 進行中</dd>
 <dt style="color: #6B655B">チーム</dt><dd style="margin: 0">PdM・エンジニアと連携</dd>
 <dt style="color: #6B655B">成果</dt><dd style="margin: 0">開発中のため、数値の成果はまだありません。取り込み・レビュー・階層表示の3画面を、HTML/CSS/JavaScript のプロトタイプとして実装しました</dd>
-<dt style="color: #6B655B">主な判断</dt><dd style="margin: 0"><ul style="margin: 0; padding-left: 1.2em"><li>画面を描く前に業務を工程に分解し、作らないものを決めた</li><li>AI の出力は「下書き」として出し、人の確認を必須にした</li><li>図面と抽出結果を並べ、数字の出どころを見て確かめられるようにした</li><li>現場の日報は、計画どおりの日なら手袋のままでも5タップで終わる構成にした</li></ul></dd>
+<dt style="color: #6B655B">主な判断</dt><dd style="margin: 0"><ul style="margin: 0; padding-left: 1.2em"><li>画面を描く前に業務を工程に分解し、作らないものを決めた</li><li>AI の出力は「下書き」として出し、人の確認を必須にした</li><li>図面と抽出結果を並べ、数字の出どころを見て確かめられるようにした</li><li>現場の日報は、計画どおりの日なら手袋のままでも5タップで終わる構成にした</li><li>生産計画では、前日の不足と欠品の見込みを、画面のいちばん上に出した</li></ul></dd>
 </dl>
 </div>
 </section>
@@ -157,6 +157,31 @@ a{color:#22201C}a:hover{color:#8E3B27}
 <div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 16px; font-weight: 600">一度登録したエラーは、次から選べる</dt><dd style="margin: 0; font-size: 15px; line-height: 2">登録したエラーは記録しておき、次回以降は選択肢として表示します。同じトラブルがくり返されるほど、話さずにタップで済む場面が増えていきます。</dd></div>
 </dl>
 <p style="margin: 0; font-size: 16px; line-height: 2.1">機能を足すことより、毎日続けられることを優先しました。第二章の服薬管理アプリとも共通する考え方です。</p>
+</section>
+
+<section class="turn" style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; display: flex; gap: 16px; align-items: baseline; font-family: 'Shippori Mincho B1', serif; font-weight: 500; font-size: 24px; line-height: 1.5; letter-spacing: 0.06em"><span style="color: #A8452F">五</span>不足を、いちばん先に見せる生産計画</h2>
+<p style="margin: 0; font-size: 16px; line-height: 2.1">日報で集めた実績は、翌朝の生産計画の確認につながります。計画を見る人が朝いちばんに知りたいのは、昨日どれだけ足りなかったか、これから何が足りなくなるかです。</p>
+<p style="margin: 0; font-size: 16px; line-height: 2.1">ここでも守秘のため、菓子製造の工場を想定した架空の画面で説明します。品目名、数字、人名はすべて架空です。</p>
+
+<figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
+<img src="../assets/images/now/saas-plan.webp" alt="架空の生産計画画面。上に前日の不足と欠品の見込みを並べ、その下にラインごとの製造予定を、確定は塗りつぶし、仮は点線で表示している。下に完成品在庫の見込みを棒グラフで表示している" style="width: 100%; height: auto; border: 1px solid #CFC6B6; display: block">
+<figcaption style="font-family: 'Noto Sans JP', sans-serif; font-size: 12px; line-height: 1.8; color: #6B655B">図1-3　週間計画。菓子製造の工場を想定した架空の画面で、品目名や数字もすべて架空。</figcaption>
+</figure>
+
+<figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
+<img src="../assets/images/now/saas-review.webp" alt="架空の実績確認画面。上に前日の計画と実績と不足数と可動率を横一列で並べ、その下に対応が必要な3件を縦に並べている。先頭の1件は開いていて、分かっていること、予想の根拠、選ぶ操作を左から順に表示している" style="width: 100%; height: auto; border: 1px solid #CFC6B6; display: block">
+<figcaption style="font-family: 'Noto Sans JP', sans-serif; font-size: 12px; line-height: 1.8; color: #6B655B">図1-4　実績の確認。こちらも架空の画面で、数字や人名はすべて架空。</figcaption>
+</figure>
+
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 16px; font-weight: 600">前日の不足と欠品の見込みを、いちばん上に置く</dt><dd style="margin: 0; font-size: 15px; line-height: 2">一覧の中から探さなくても、その日の最初の判断が分かるようにしました。見るべきものを先に出して、次の行動だけが決まる画面にしています。</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 16px; font-weight: 600">確定と仮を、線と文字で分ける</dt><dd style="margin: 0; font-size: 15px; line-height: 2">確定した数量は塗りつぶし、変わる可能性のある数量は点線にしました。ラベルも添えて、色だけに頼らない表示にしています。仮の数字を確定と思い込む間違いを防ぐためです。</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 16px; font-weight: 600">入れられない日は、入力させない</dt><dd style="margin: 0; font-size: 15px; line-height: 2">包材が足りない日は、鍵のアイコンを付けて入力できなくし、理由を表示します。間違った計画を入れてから直すより、入れる前に止める方が、現場の手戻りが少ないと考えました。</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 16px; font-weight: 600">在庫は棒グラフで、不足の日だけ色を変える</dt><dd style="margin: 0; font-size: 15px; line-height: 2">数字を追わなくても、いつ危ないかが分かるようにしました。</dd></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 16px; font-weight: 600">自動の試算には根拠を添え、決めるのは人</dt><dd style="margin: 0; font-size: 15px; line-height: 2">実績の確認では、終了時刻の予想を、開始時刻や数量からどう計算したかと一緒に出します。そのうえで、採用するか、別の時刻を入れるかを人が選びます。画面の下にも、最終確認は人が行うことを入れました。</dd></div>
+</dl>
+<p style="margin: 0; font-size: 16px; line-height: 2.1">第二章まで通して共通しているのは、答えを出すだけで終わらせず、人が判断できる形にすることです。</p>
 </section>
 
 <section class="turn" style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #DCD4C4; padding-top: 24px">
